@@ -4,7 +4,7 @@
 
 Production-ready trading bot for Binance Futures Testnet featuring technical analysis, multiple order types, and both CLI/web interfaces.
 
-![AI Demo](images/Screenshot%202026-02-26%20222020.png)
+![Transaction UI ](https://ibb.co/MxR7pSsx)
 
 ## ⚡ Features
 
@@ -14,7 +14,7 @@ Production-ready trading bot for Binance Futures Testnet featuring technical ana
 - **Risk Management**: Pre-trade validation, balance checks, order confirmations
 - **Production-Ready**: Logging, error handling, input validation, secure credentials
 
-![Web Dashboard](images/Screenshot%202026-02-26%20222033.png)
+![Web Dashboard](https://ibb.co/LzvH3LqC)
 
 ## 🛠️ Tech Stack
 
@@ -28,7 +28,6 @@ Production-ready trading bot for Binance Futures Testnet featuring technical ana
 
 ## 🚀 Quick Start
 
-`ash
 # 1. Setup
 git clone <repo>
 cd trading_bot
@@ -48,15 +47,15 @@ python web/app.py          # Web UI at http://127.0.0.1:5000
 ## 📖 Usage
 
 ### Interactive CLI
-`ash
+`bash
 python cli.py
 `
 Menu-driven interface with numbered options for placing orders, checking balance, and viewing AI signals.
 
-![AI Signal Analysis](images/Screenshot%202026-02-26%20222049.png)
+![AI Signal Analysis](https://ibb.co/KpnLvMzD)
 
 ### Command-Line
-`ash
+`bash
 # Market order
 python cli.py order --symbol BTCUSDT --side BUY --type MARKET --quantity 0.01
 
@@ -68,7 +67,7 @@ python cli.py order --symbol BTCUSDT --side BUY --type STOP --quantity 0.01 --st
 `
 
 ### Web Dashboard
-`ash
+`bash
 python web/app.py  # Open http://127.0.0.1:5000
 `
 Real-time price monitoring, AI signals, order placement, and balance tracking.
@@ -130,26 +129,12 @@ All activities logged to `logs/trading_bot.log` and console.
 2026-02-26 22:11:36 | INFO | trading_bot.client | Order response: {'orderId': 12550706117, 'status': 'FILLED'}
 ```
 
-## 🚧 Future Enhancements
-
-- [ ] WebSocket streaming for real-time price updates
-- [ ] LSTM/GRU ML models for price prediction
-- [ ] Backtesting engine with historical data
-- [ ] Database layer (PostgreSQL/SQLite) for order history
-- [ ] Position management (view/close/modify open positions)
-- [ ] Dockerization for easy deployment
-- [ ] Unit tests with pytest
-
-## ⚠️ Disclaimer
-
-**For educational purposes only.** This is testnet software - not financial advice. Cryptocurrency trading involves substantial risk. Always DYOR and test thoroughly before any real trading.
-
 ## 📞 Contact
 
-**Developer**: [Your Name]  
-**LinkedIn**: [Your Profile]  
-**GitHub**: [Your Profile]
+**Developer**: Kirandwip Paul  
+**LinkedIn**: www.linkedin.com/in/kirandwip-paul
+**GitHub**: https://github.com/23f2001831
 
 ---
 
-<p align="center">Built with Python ❤️ | © 2024</p>
+<p align="center">Built by Kirandwip Paul | © 2026</p>
