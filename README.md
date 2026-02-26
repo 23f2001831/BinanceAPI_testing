@@ -4,7 +4,7 @@
 
 Production-ready trading bot for Binance Futures Testnet featuring technical analysis, multiple order types, and both CLI/web interfaces.
 
-![Transaction UI ](https://ibb.co/MxR7pSsx)
+![Transaction UI ](images/transaction.png)
 
 ## ⚡ Features
 
@@ -14,7 +14,7 @@ Production-ready trading bot for Binance Futures Testnet featuring technical ana
 - **Risk Management**: Pre-trade validation, balance checks, order confirmations
 - **Production-Ready**: Logging, error handling, input validation, secure credentials
 
-![Web Dashboard](https://ibb.co/LzvH3LqC)
+![Web Dashboard](images/Dashboard.png)
 
 ## 🛠️ Tech Stack
 
@@ -52,7 +52,7 @@ python cli.py
 `
 Menu-driven interface with numbered options for placing orders, checking balance, and viewing AI signals.
 
-![AI Signal Analysis](https://ibb.co/KpnLvMzD)
+![AI Signal Analysis](images/AI_demo.png)
 
 ### Command-Line
 `bash
