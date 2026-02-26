@@ -1,0 +1,5 @@
+python-binance
+typer
+python-dotenv
+numpy
+flask

@@ -1,0 +1,162 @@
+2026-02-26 12:23:56 | INFO     | trading_bot.client   | BinanceClient initialised (Futures Testnet).
+2026-02-26 12:23:56 | INFO     | trading_bot.orders   | Preparing MARKET order: {'symbol': 'BTCUSDT', 'side': 'BUY', 'type': 'MARKET', 'quantity': 0.001}
+2026-02-26 12:23:56 | INFO     | trading_bot.client   | Placing order – payload: {'symbol': 'BTCUSDT', 'side': 'BUY', 'type': 'MARKET', 'quantity': 0.001}
+2026-02-26 12:23:57 | ERROR    | trading_bot          | Order failed: Binance API error (401): Invalid API-key, IP, or permissions for action
+Traceback (most recent call last):
+  File "D:\prime_tradeAI\trading_bot\bot\client.py", line 93, in place_order
+    response: Dict[str, Any] = self._client.futures_create_order(**params)
+                               ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^
+  File "C:\Users\KIRANDWIP PAUL\AppData\Roaming\Python\Python314\site-packages\binance\client.py", line 7951, in futures_create_order
+    return self._request_futures_api("post", "order", True, data=params)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\KIRANDWIP PAUL\AppData\Roaming\Python\Python314\site-packages\binance\client.py", line 144, in _request_futures_api
+    return self._request(method, uri, signed, force_params, **kwargs)
+           ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\KIRANDWIP PAUL\AppData\Roaming\Python\Python314\site-packages\binance\client.py", line 107, in _request
+    return self._handle_response(self.response)
+           ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "C:\Users\KIRANDWIP PAUL\AppData\Roaming\Python\Python314\site-packages\binance\client.py", line 116, in _handle_response
+    raise BinanceAPIException(response, response.status_code, response.text)
+binance.exceptions.BinanceAPIException: APIError(code=-2015): Invalid API-key, IP, or permissions for action
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "D:\prime_tradeAI\trading_bot\cli.py", line 127, in place_order
+    response = place_market_order(client, symbol, side, quantity)
+  File "D:\prime_tradeAI\trading_bot\bot\orders.py", line 42, in place_market_order
+    return client.place_order(**params)
+           ~~~~~~~~~~~~~~~~~~^^^^^^^^^^
+  File "D:\prime_tradeAI\trading_bot\bot\client.py", line 102, in place_order
+    raise BinanceClientError(
+        f"Binance API error ({exc.status_code}): {exc.message}"
+    ) from exc
+bot.client.BinanceClientError: Binance API error (401): Invalid API-key, IP, or permissions for action
+2026-02-26 12:29:32 | INFO     | trading_bot.client   | BinanceClient initialised (Futures Testnet).
+2026-02-26 12:29:32 | INFO     | trading_bot.orders   | Preparing MARKET order: {'symbol': 'BTCUSDT', 'side': 'BUY', 'type': 'MARKET', 'quantity': 0.001}
+2026-02-26 12:29:32 | INFO     | trading_bot.client   | Placing order – payload: {'symbol': 'BTCUSDT', 'side': 'BUY', 'type': 'MARKET', 'quantity': 0.001}
+2026-02-26 12:29:32 | ERROR    | trading_bot.client   | BinanceAPIException [400]: Order's notional must be no smaller than 100 (unless you choose reduce only).
+Traceback (most recent call last):
+  File "D:\prime_tradeAI\trading_bot\bot\client.py", line 93, in place_order
+    response: Dict[str, Any] = self._client.futures_create_order(**params)
+                               ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^
+  File "C:\Users\KIRANDWIP PAUL\AppData\Roaming\Python\Python314\site-packages\binance\client.py", line 7951, in futures_create_order
+    return self._request_futures_api("post", "order", True, data=params)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\KIRANDWIP PAUL\AppData\Roaming\Python\Python314\site-packages\binance\client.py", line 144, in _request_futures_api
+    return self._request(method, uri, signed, force_params, **kwargs)
+           ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\KIRANDWIP PAUL\AppData\Roaming\Python\Python314\site-packages\binance\client.py", line 107, in _request
+    return self._handle_response(self.response)
+           ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "C:\Users\KIRANDWIP PAUL\AppData\Roaming\Python\Python314\site-packages\binance\client.py", line 116, in _handle_response
+    raise BinanceAPIException(response, response.status_code, response.text)
+binance.exceptions.BinanceAPIException: APIError(code=-4164): Order's notional must be no smaller than 100 (unless you choose reduce only).
+2026-02-26 12:43:24 | INFO     | trading_bot.client   | BinanceClient initialised (Futures Testnet).
+2026-02-26 12:43:24 | INFO     | trading_bot.orders   | Preparing MARKET order: {'symbol': 'BTCUSDT', 'side': 'BUY', 'type': 'MARKET', 'quantity': 0.01}
+2026-02-26 12:43:24 | INFO     | trading_bot.client   | Placing order – payload: {'symbol': 'BTCUSDT', 'side': 'BUY', 'type': 'MARKET', 'quantity': 0.01}
+2026-02-26 12:43:24 | INFO     | trading_bot.client   | Order response: {'orderId': 12548930676, 'symbol': 'BTCUSDT', 'status': 'NEW', 'clientOrderId': 'x-Cb7ytekJe21217785b7d41aa72d816', 'price': '0.00', 'avgPrice': '0.00', 'origQty': '0.010', 'executedQty': '0.000', 'cumQty': '0.000', 'cumQuote': '0.00000', 'timeInForce': 'GTC', 'type': 'MARKET', 'reduceOnly': False, 'closePosition': False, 'side': 'BUY', 'positionSide': 'BOTH', 'stopPrice': '0.00', 'workingType': 'CONTRACT_PRICE', 'priceProtect': False, 'origType': 'MARKET', 'priceMatch': 'NONE', 'selfTradePreventionMode': 'EXPIRE_MAKER', 'goodTillDate': 0, 'updateTime': 1772090004754}
+2026-02-26 18:35:45 | INFO     | trading_bot.client   | BinanceClient initialised (Futures Testnet)
+2026-02-26 18:35:45 | INFO     | trading_bot.client   | Placing order: {'symbol': 'BTCUSDT', 'side': 'BUY', 'type': 'MARKET', 'quantity': 0.01}
+2026-02-26 18:35:46 | INFO     | trading_bot.client   | Order response: {'orderId': 12550237274, 'symbol': 'BTCUSDT', 'status': 'NEW', 'clientOrderId': 'x-Cb7ytekJ3b39151ba8730d3955c613', 'price': '0.00', 'avgPrice': '0.00', 'origQty': '0.010', 'executedQty': '0.000', 'cumQty': '0.000', 'cumQuote': '0.00000', 'timeInForce': 'GTC', 'type': 'MARKET', 'reduceOnly': False, 'closePosition': False, 'side': 'BUY', 'positionSide': 'BOTH', 'stopPrice': '0.00', 'workingType': 'CONTRACT_PRICE', 'priceProtect': False, 'origType': 'MARKET', 'priceMatch': 'NONE', 'selfTradePreventionMode': 'EXPIRE_MAKER', 'goodTillDate': 0, 'updateTime': 1772111146530}
+2026-02-26 18:35:54 | INFO     | trading_bot.client   | BinanceClient initialised (Futures Testnet)
+2026-02-26 18:35:54 | INFO     | trading_bot.client   | Placing order: {'symbol': 'BTCUSDT', 'side': 'SELL', 'type': 'LIMIT', 'timeInForce': 'GTC', 'quantity': 0.01, 'price': '100000.0'}
+2026-02-26 18:35:55 | INFO     | trading_bot.client   | Order response: {'orderId': 12550237550, 'symbol': 'BTCUSDT', 'status': 'NEW', 'clientOrderId': 'x-Cb7ytekJ17bd855b4c3f43707c5da', 'price': '100000.00', 'avgPrice': '0.00', 'origQty': '0.010', 'executedQty': '0.000', 'cumQty': '0.000', 'cumQuote': '0.00000', 'timeInForce': 'GTC', 'type': 'LIMIT', 'reduceOnly': False, 'closePosition': False, 'side': 'SELL', 'positionSide': 'BOTH', 'stopPrice': '0.00', 'workingType': 'CONTRACT_PRICE', 'priceProtect': False, 'origType': 'LIMIT', 'priceMatch': 'NONE', 'selfTradePreventionMode': 'EXPIRE_MAKER', 'goodTillDate': 0, 'updateTime': 1772111155935}
+2026-02-26 18:53:42 | INFO     | trading_bot.client   | BinanceClient initialised (Futures Testnet)
+2026-02-26 18:53:42 | INFO     | trading_bot.client   | Placing order: {'symbol': 'BTCUSDT', 'side': 'BUY', 'type': 'MARKET', 'quantity': 0.01}
+2026-02-26 18:53:43 | INFO     | trading_bot.client   | Order response: {'orderId': 12550273502, 'symbol': 'BTCUSDT', 'status': 'NEW', 'clientOrderId': 'x-Cb7ytekJ37a7a080befef03771fd44', 'price': '0.00', 'avgPrice': '0.00', 'origQty': '0.010', 'executedQty': '0.000', 'cumQty': '0.000', 'cumQuote': '0.00000', 'timeInForce': 'GTC', 'type': 'MARKET', 'reduceOnly': False, 'closePosition': False, 'side': 'BUY', 'positionSide': 'BOTH', 'stopPrice': '0.00', 'workingType': 'CONTRACT_PRICE', 'priceProtect': False, 'origType': 'MARKET', 'priceMatch': 'NONE', 'selfTradePreventionMode': 'EXPIRE_MAKER', 'goodTillDate': 0, 'updateTime': 1772112223710}
+2026-02-26 18:54:33 | INFO     | trading_bot.client   | BinanceClient initialised (Futures Testnet)
+2026-02-26 18:54:33 | INFO     | trading_bot.client   | Placing order: {'symbol': 'BTCUSDT', 'side': 'BUY', 'type': 'MARKET', 'quantity': 0.01}
+2026-02-26 18:54:34 | INFO     | trading_bot.client   | Order response: {'orderId': 12550275120, 'symbol': 'BTCUSDT', 'status': 'NEW', 'clientOrderId': 'x-Cb7ytekJ6e762ce6b904aa7d1a2184', 'price': '0.00', 'avgPrice': '0.00', 'origQty': '0.010', 'executedQty': '0.000', 'cumQty': '0.000', 'cumQuote': '0.00000', 'timeInForce': 'GTC', 'type': 'MARKET', 'reduceOnly': False, 'closePosition': False, 'side': 'BUY', 'positionSide': 'BOTH', 'stopPrice': '0.00', 'workingType': 'CONTRACT_PRICE', 'priceProtect': False, 'origType': 'MARKET', 'priceMatch': 'NONE', 'selfTradePreventionMode': 'EXPIRE_MAKER', 'goodTillDate': 0, 'updateTime': 1772112275023}
+2026-02-26 18:55:04 | INFO     | trading_bot.client   | BinanceClient initialised (Futures Testnet)
+2026-02-26 18:55:04 | INFO     | trading_bot.client   | Placing order: {'symbol': 'BTCUSDT', 'side': 'BUY', 'type': 'MARKET', 'quantity': 100.0}
+2026-02-26 18:55:05 | ERROR    | trading_bot.client   | Binance error: APIError(code=-2019): Margin is insufficient.
+Traceback (most recent call last):
+  File "D:\prime_tradeAI\trading_bot\bot\client.py", line 40, in place_order
+    response = self._client.futures_create_order(**params)
+  File "C:\Users\KIRANDWIP PAUL\AppData\Roaming\Python\Python314\site-packages\binance\client.py", line 7951, in futures_create_order
+    return self._request_futures_api("post", "order", True, data=params)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\KIRANDWIP PAUL\AppData\Roaming\Python\Python314\site-packages\binance\client.py", line 144, in _request_futures_api
+    return self._request(method, uri, signed, force_params, **kwargs)
+           ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\KIRANDWIP PAUL\AppData\Roaming\Python\Python314\site-packages\binance\client.py", line 107, in _request
+    return self._handle_response(self.response)
+           ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "C:\Users\KIRANDWIP PAUL\AppData\Roaming\Python\Python314\site-packages\binance\client.py", line 116, in _handle_response
+    raise BinanceAPIException(response, response.status_code, response.text)
+binance.exceptions.BinanceAPIException: APIError(code=-2019): Margin is insufficient.
+2026-02-26 18:55:05 | ERROR    | trading_bot          | Order failed: Binance error: Margin is insufficient.
+2026-02-26 19:13:44 | INFO     | trading_bot.client   | BinanceClient initialised (Futures Testnet)
+2026-02-26 19:13:52 | ERROR    | trading_bot          | Unexpected error: 0
+Traceback (most recent call last):
+  File "D:\prime_tradeAI\trading_bot\cli.py", line 99, in order
+    raise typer.Exit(0)
+click.exceptions.Exit: 0
+2026-02-26 19:14:25 | INFO     | trading_bot.client   | BinanceClient initialised (Futures Testnet)
+2026-02-26 19:15:11 | INFO     | trading_bot.client   | BinanceClient initialised (Futures Testnet)
+2026-02-26 19:15:12 | INFO     | trading_bot.client   | Placing order: {'symbol': 'BTCUSDT', 'side': 'BUY', 'type': 'MARKET', 'quantity': 0.01}
+2026-02-26 19:15:12 | INFO     | trading_bot.client   | Order response: {'orderId': 12550310499, 'symbol': 'BTCUSDT', 'status': 'NEW', 'clientOrderId': 'x-Cb7ytekJf68184e4089ca60f8b48fa', 'price': '0.00', 'avgPrice': '0.00', 'origQty': '0.010', 'executedQty': '0.000', 'cumQty': '0.000', 'cumQuote': '0.00000', 'timeInForce': 'GTC', 'type': 'MARKET', 'reduceOnly': False, 'closePosition': False, 'side': 'BUY', 'positionSide': 'BOTH', 'stopPrice': '0.00', 'workingType': 'CONTRACT_PRICE', 'priceProtect': False, 'origType': 'MARKET', 'priceMatch': 'NONE', 'selfTradePreventionMode': 'EXPIRE_MAKER', 'goodTillDate': 0, 'updateTime': 1772113513426}
+2026-02-26 19:54:36 | INFO     | trading_bot.client   | BinanceClient initialised (Futures Testnet)
+2026-02-26 19:54:50 | INFO     | trading_bot.client   | Placing order: {'symbol': 'BTCUSDT', 'side': 'SELL', 'type': 'MARKET', 'quantity': 50.0}
+2026-02-26 19:54:50 | ERROR    | trading_bot.client   | Binance error: APIError(code=-2019): Margin is insufficient.
+Traceback (most recent call last):
+  File "D:\prime_tradeAI\trading_bot\bot\client.py", line 61, in place_order
+    response = self._client.futures_create_order(**params)
+  File "C:\Users\KIRANDWIP PAUL\AppData\Roaming\Python\Python314\site-packages\binance\client.py", line 7951, in futures_create_order
+    return self._request_futures_api("post", "order", True, data=params)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\KIRANDWIP PAUL\AppData\Roaming\Python\Python314\site-packages\binance\client.py", line 144, in _request_futures_api
+    return self._request(method, uri, signed, force_params, **kwargs)
+           ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\KIRANDWIP PAUL\AppData\Roaming\Python\Python314\site-packages\binance\client.py", line 107, in _request
+    return self._handle_response(self.response)
+           ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "C:\Users\KIRANDWIP PAUL\AppData\Roaming\Python\Python314\site-packages\binance\client.py", line 116, in _handle_response
+    raise BinanceAPIException(response, response.status_code, response.text)
+binance.exceptions.BinanceAPIException: APIError(code=-2019): Margin is insufficient.
+2026-02-26 21:57:49 | INFO     | trading_bot.client   | BinanceClient initialised (Futures Testnet)
+2026-02-26 21:59:24 | INFO     | trading_bot.client   | BinanceClient initialised (Futures Testnet)
+2026-02-26 21:59:38 | INFO     | trading_bot.client   | Placing order: {'symbol': 'ETHUSDT', 'side': 'BUY', 'quantity': 1.0, 'stopPrice': '0.8', 'type': 'STOP', 'timeInForce': 'GTC', 'price': '0.76'}
+2026-02-26 21:59:39 | ERROR    | trading_bot.client   | Binance error: APIError(code=-4013): Price less than min price.
+Traceback (most recent call last):
+  File "D:\prime_tradeAI\trading_bot\bot\client.py", line 77, in place_order
+    response = self._client.futures_create_order(**params)
+  File "C:\Users\KIRANDWIP PAUL\AppData\Roaming\Python\Python314\site-packages\binance\client.py", line 7946, in futures_create_order
+    return self._request_futures_api("post", "algoOrder", True, data=params)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\KIRANDWIP PAUL\AppData\Roaming\Python\Python314\site-packages\binance\client.py", line 144, in _request_futures_api
+    return self._request(method, uri, signed, force_params, **kwargs)
+           ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\KIRANDWIP PAUL\AppData\Roaming\Python\Python314\site-packages\binance\client.py", line 107, in _request
+    return self._handle_response(self.response)
+           ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "C:\Users\KIRANDWIP PAUL\AppData\Roaming\Python\Python314\site-packages\binance\client.py", line 116, in _handle_response
+    raise BinanceAPIException(response, response.status_code, response.text)
+binance.exceptions.BinanceAPIException: APIError(code=-4013): Price less than min price.
+2026-02-26 21:59:39 | ERROR    | trading_bot          | Order failed: Binance error: Price less than min price.
+2026-02-26 22:00:40 | INFO     | trading_bot.client   | BinanceClient initialised (Futures Testnet)
+2026-02-26 22:01:33 | INFO     | trading_bot.client   | BinanceClient initialised (Futures Testnet)
+2026-02-26 22:01:33 | ERROR    | trading_bot.client   | Failed to get price for ETHUSDT\: APIError(code=-1121): Invalid symbol.
+2026-02-26 22:01:39 | INFO     | trading_bot.client   | Placing order: {'symbol': 'ETHUSDT\\', 'side': 'BUY', 'type': 'MARKET', 'quantity': 5.0}
+2026-02-26 22:01:39 | ERROR    | trading_bot.client   | Binance error: APIError(code=-1121): Invalid symbol.
+2026-02-26 22:01:39 | ERROR    | trading_bot          | Order failed: Binance error: Invalid symbol.
+2026-02-26 22:01:59 | INFO     | trading_bot.client   | BinanceClient initialised (Futures Testnet)
+2026-02-26 22:02:36 | INFO     | trading_bot.client   | BinanceClient initialised (Futures Testnet)
+2026-02-26 22:03:04 | INFO     | trading_bot.client   | BinanceClient initialised (Futures Testnet)
+2026-02-26 22:03:12 | INFO     | trading_bot.client   | Placing order: {'symbol': 'ETHUSDT', 'side': 'BUY', 'type': 'MARKET', 'quantity': 1.2}
+2026-02-26 22:03:12 | INFO     | trading_bot.client   | Order response: {'orderId': 8431435679, 'symbol': 'ETHUSDT', 'status': 'NEW', 'clientOrderId': 'x-Cb7ytekJe66f9b146357d0663f00bf', 'price': '0.00', 'avgPrice': '0.00', 'origQty': '1.200', 'executedQty': '0.000', 'cumQty': '0.000', 'cumQuote': '0.00000', 'timeInForce': 'GTC', 'type': 'MARKET', 'reduceOnly': False, 'closePosition': False, 'side': 'BUY', 'positionSide': 'BOTH', 'stopPrice': '0.00', 'workingType': 'CONTRACT_PRICE', 'priceProtect': False, 'origType': 'MARKET', 'priceMatch': 'NONE', 'selfTradePreventionMode': 'EXPIRE_MAKER', 'goodTillDate': 0, 'updateTime': 1772123593053}
+2026-02-26 22:11:29 | INFO     | trading_bot.client   | BinanceClient initialised (Futures Testnet)
+2026-02-26 22:11:35 | INFO     | trading_bot.client   | Placing order: {'symbol': 'BTCUSDT', 'side': 'BUY', 'type': 'MARKET', 'quantity': 0.01}
+2026-02-26 22:11:35 | INFO     | trading_bot.client   | Order response: {'orderId': 12550706117, 'symbol': 'BTCUSDT', 'status': 'NEW', 'clientOrderId': 'x-Cb7ytekJa7ebad65430b8c2bd273ba', 'price': '0.00', 'avgPrice': '0.00', 'origQty': '0.010', 'executedQty': '0.000', 'cumQty': '0.000', 'cumQuote': '0.00000', 'timeInForce': 'GTC', 'type': 'MARKET', 'reduceOnly': False, 'closePosition': False, 'side': 'BUY', 'positionSide': 'BOTH', 'stopPrice': '0.00', 'workingType': 'CONTRACT_PRICE', 'priceProtect': False, 'origType': 'MARKET', 'priceMatch': 'NONE', 'selfTradePreventionMode': 'EXPIRE_MAKER', 'goodTillDate': 0, 'updateTime': 1772124096108}
+2026-02-26 22:14:07 | INFO     | trading_bot.client   | BinanceClient initialised (Futures Testnet)
+2026-02-26 22:14:12 | INFO     | trading_bot.client   | Placing order: {'symbol': 'BTCUSDT', 'side': 'BUY', 'type': 'MARKET', 'quantity': 0.01, 'newOrderRespType': 'RESULT'}
+2026-02-26 22:14:12 | INFO     | trading_bot.client   | Order response: {'orderId': 12550711082, 'symbol': 'BTCUSDT', 'status': 'FILLED', 'clientOrderId': 'x-Cb7ytekJa6698c1f984a3d8cfe9f84', 'price': '0.00', 'avgPrice': '67058.84000', 'origQty': '0.010', 'executedQty': '0.010', 'cumQty': '0.010', 'cumQuote': '670.58840', 'timeInForce': 'GTC', 'type': 'MARKET', 'reduceOnly': False, 'closePosition': False, 'side': 'BUY', 'positionSide': 'BOTH', 'stopPrice': '0.00', 'workingType': 'CONTRACT_PRICE', 'priceProtect': False, 'origType': 'MARKET', 'priceMatch': 'NONE', 'selfTradePreventionMode': 'EXPIRE_MAKER', 'goodTillDate': 0, 'updateTime': 1772124253003}
+2026-02-26 22:25:31 | INFO     | trading_bot          | Starting Flask web server
+2026-02-26 22:37:24 | INFO     | trading_bot          | Starting Flask web server
+2026-02-26 22:59:48 | INFO     | trading_bot.client   | BinanceClient initialised (Futures Testnet)
+2026-02-26 22:59:53 | INFO     | trading_bot.client   | Placing order: {'symbol': 'BTCUSDT', 'side': 'BUY', 'type': 'MARKET', 'quantity': 0.01, 'newOrderRespType': 'RESULT'}
+2026-02-26 22:59:54 | INFO     | trading_bot.client   | Order response: {'orderId': 12550921413, 'symbol': 'BTCUSDT', 'status': 'FILLED', 'clientOrderId': 'x-Cb7ytekJ1f7da1227e17ef5e0de684', 'price': '0.00', 'avgPrice': '66942.80000', 'origQty': '0.010', 'executedQty': '0.010', 'cumQty': '0.010', 'cumQuote': '669.42800', 'timeInForce': 'GTC', 'type': 'MARKET', 'reduceOnly': False, 'closePosition': False, 'side': 'BUY', 'positionSide': 'BOTH', 'stopPrice': '0.00', 'workingType': 'CONTRACT_PRICE', 'priceProtect': False, 'origType': 'MARKET', 'priceMatch': 'NONE', 'selfTradePreventionMode': 'EXPIRE_MAKER', 'goodTillDate': 0, 'updateTime': 1772126994995}
+2026-02-26 23:03:27 | INFO     | trading_bot.client   | BinanceClient initialised (Futures Testnet)
+2026-02-26 23:03:33 | INFO     | trading_bot.client   | Placing order: {'symbol': 'BTCUSDT', 'side': 'BUY', 'type': 'MARKET', 'quantity': 0.01, 'newOrderRespType': 'RESULT'}
+2026-02-26 23:03:33 | INFO     | trading_bot.client   | Order response: {'orderId': 12550972510, 'symbol': 'BTCUSDT', 'status': 'FILLED', 'clientOrderId': 'x-Cb7ytekJbd2488a1a40a7f5cac67df', 'price': '0.00', 'avgPrice': '66945.80000', 'origQty': '0.010', 'executedQty': '0.010', 'cumQty': '0.010', 'cumQuote': '669.45800', 'timeInForce': 'GTC', 'type': 'MARKET', 'reduceOnly': False, 'closePosition': False, 'side': 'BUY', 'positionSide': 'BOTH', 'stopPrice': '0.00', 'workingType': 'CONTRACT_PRICE', 'priceProtect': False, 'origType': 'MARKET', 'priceMatch': 'NONE', 'selfTradePreventionMode': 'EXPIRE_MAKER', 'goodTillDate': 0, 'updateTime': 1772127214602}
